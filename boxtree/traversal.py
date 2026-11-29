@@ -2303,18 +2303,19 @@ class FMMTraversalBuilder:
                 source_boxes=source_boxes,
                 target_boxes=target_boxes,
 
-                level_start_source_box_nrs=actx.from_numpy(
+                level_start_source_box_nrs=actx.from_numpy_with_host_copy(
                     level_start_source_box_nrs),
-                level_start_target_box_nrs=actx.from_numpy(
+                level_start_target_box_nrs=actx.from_numpy_with_host_copy(
                     level_start_target_box_nrs),
 
                 source_parent_boxes=source_parent_boxes,
-                level_start_source_parent_box_nrs=actx.from_numpy(
+                level_start_source_parent_box_nrs=actx.from_numpy_with_host_copy(
                     level_start_source_parent_box_nrs),
 
                 target_or_target_parent_boxes=target_or_target_parent_boxes,
-                level_start_target_or_target_parent_box_nrs=actx.from_numpy(
-                    level_start_target_or_target_parent_box_nrs),
+                level_start_target_or_target_parent_box_nrs=(
+                    actx.from_numpy_with_host_copy(
+                        level_start_target_or_target_parent_box_nrs)),
 
                 same_level_non_well_sep_boxes_starts=(
                     same_level_non_well_sep_boxes.starts),
