@@ -87,7 +87,7 @@ extend-ignore = [
     "module-import-not-at-top-of-file",
     "multiple-spaces-before-operator",
     "non-empty-init-module",
-    "pytest-parameter-with-default-argument",
+    "pytest-parameter-with-default-value",
 ]
 
 [tool.ruff.lint.flake8-quotes]
@@ -118,8 +118,8 @@ required-imports = ["from __future__ import annotations"]
 [tool.ruff.lint.per-file-ignores]
 "doc/**/*.py" = ["missing-required-import"]
 "examples/**/*.py" = ["missing-required-import"]
-"test/test_*.py" = ["exec-builtin"]
-"doc/conf.py" = ["exec-builtin"]
+"test/test_*.py" = ["exec"]
+"doc/conf.py" = ["exec"]
 
 [tool.typos.default]
 extend-ignore-re = [
