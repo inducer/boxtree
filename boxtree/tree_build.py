@@ -76,7 +76,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class MaxLevelsExceeded(RuntimeError):  # ruff:ignore[error-suffix-on-exception-name]
+class MaxLevelsExceeded(RuntimeError):  # ruff:ignore[exception-class-without-error-suffix]
     pass
 
 

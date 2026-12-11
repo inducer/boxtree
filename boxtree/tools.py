@@ -481,8 +481,6 @@ class GappyCopyAndMapKernel:
     @memoize_method
     def _get_kernel(self, dtype, src_index_dtype, dst_index_dtype,
                     have_src_indices, have_dst_indices, map_values):
-        from boxtree.tools import VectorArg
-
         args = [
                 VectorArg(dtype, "input_ary"),
                 VectorArg(dtype, "output_ary"),

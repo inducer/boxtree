@@ -106,7 +106,7 @@ logger = logging.getLogger(__name__)
 
 # {{{ box flags
 
-class box_flags_enum(Enum):  # ruff:ignore[invalid-class-name]
+class box_flags_enum(Enum):  # ruff:ignore[non-camel-case-class-name]
     """Constants for box flags bit field.
 
     .. rubric:: Flags for particle-based trees
