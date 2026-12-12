@@ -6,7 +6,7 @@ git+https://github.com/inducer/loopy.git#egg=loopy
 git+https://github.com/inducer/modepy.git#egg=modepy
 git+https://github.com/inducer/meshmode.git#egg=meshmode
 git+https://github.com/inducer/pyfmmlib.git#egg=pyfmmlib
-git+https://github.com/inducer/arraycontext.git#egg=arraycontext
+git+https://github.com/ShawnL00/arraycontext.git@from_numpy_with_host_copy#egg=arraycontext
 
 # only for reference values for the fmmlib test
 # (unable to use---circular dep)
