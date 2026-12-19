@@ -80,8 +80,6 @@ from boxtree.tree import (  # ruff:ignore[typing-only-first-party-import]
 
 
 if TYPE_CHECKING:
-    import optype.numpy as onp
-
     import pyopencl as cl
     from pyopencl.typing import WaitList
 
@@ -2073,7 +2071,7 @@ class FMMTraversalBuilder:
         def extract_level_start_box_nrs(
                     box_list: Array,
                     wait_for: WaitList | None = None
-            ) -> tuple[onp.Array1D[np.integer[Any]] | None, list[cl.Event]]:
+            ) -> tuple[Array | None, list[cl.Event]]:
             if level_start_box_nrs is None:
                 return None, []
 
@@ -2095,7 +2093,7 @@ class FMMTraversalBuilder:
             for ilev in range(nlevels - 1, -1, -1):
                 result[ilev] = prev_start = min(result[ilev], prev_start)
 
-            return result, [evt]
+            return actx.from_numpy_with_host_copy(result), [evt]
 
         debug_with_finish("finding level starts in source boxes array")
         assert source_boxes is not None
@@ -2303,17 +2301,14 @@ class FMMTraversalBuilder:
                 source_boxes=source_boxes,
                 target_boxes=target_boxes,
 
-                level_start_source_box_nrs=actx.from_numpy(
-                    level_start_source_box_nrs),
-                level_start_target_box_nrs=actx.from_numpy(
-                    level_start_target_box_nrs),
+                level_start_source_box_nrs=level_start_source_box_nrs,
+                level_start_target_box_nrs=level_start_target_box_nrs,
 
                 source_parent_boxes=source_parent_boxes,
-                level_start_source_parent_box_nrs=actx.from_numpy(
-                    level_start_source_parent_box_nrs),
+                level_start_source_parent_box_nrs=level_start_source_parent_box_nrs,
 
                 target_or_target_parent_boxes=target_or_target_parent_boxes,
-                level_start_target_or_target_parent_box_nrs=actx.from_numpy(
+                level_start_target_or_target_parent_box_nrs=(
                     level_start_target_or_target_parent_box_nrs),
 
                 same_level_non_well_sep_boxes_starts=(
