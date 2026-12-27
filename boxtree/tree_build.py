@@ -1178,7 +1178,7 @@ class TreeBuilder:
                     waitlist.extend(have_upper_level_split_box.events)
 
                     # writes: force_split_box, have_upper_level_split_box
-                    evt = level_restrict_kernel(  # pylint: disable=possibly-used-before-assignment  # pyright: ignore[reportUnboundVariable]
+                    evt = level_restrict_kernel(  # pyright: ignore[reportUnboundVariable]
                         upper_level,
                         root_extent,
                         box_has_children,
@@ -1527,8 +1527,8 @@ class TreeBuilder:
                     box_target_starts, box_target_counts_cumul,
                     )
                 + ((
-                    box_source_counts_nonchild,  # pylint: disable=possibly-used-before-assignment
-                    box_target_counts_nonchild,  # pylint: disable=possibly-used-before-assignment
+                    box_source_counts_nonchild,
+                    box_target_counts_nonchild,
                     ) if srcntgts_have_extent else ())
                 ),
                 queue=actx.queue, range=slice(nsrcntgts),

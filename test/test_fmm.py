@@ -357,7 +357,7 @@ def test_fmm_completeness(actx_factory, dims, nsources_req, ntargets_req,
             from boxtree.visualization import draw_box_lists
             draw_box_lists(
                     plotter,
-                    pre_merge_host_trav if who_has_extent else host_trav,  # pylint: disable=possibly-used-before-assignment
+                    pre_merge_host_trav if who_has_extent else host_trav,
                     22)
             # from boxtree.visualization import draw_same_level_non_well_sep_boxes
             # draw_same_level_non_well_sep_boxes(plotter, host_trav, 2)
@@ -490,12 +490,12 @@ def test_pyfmmlib_fmm(actx_factory, dims, use_dipoles, helmholtz_k):
         have_sumpy = True
 
     if have_sumpy:
-        from sumpy.kernel import (  # pylint:disable=import-error
+        from sumpy.kernel import (
             DirectionalSourceDerivative,
             HelmholtzKernel,
             LaplaceKernel,
         )
-        from sumpy.p2p import P2P  # pylint:disable=import-error
+        from sumpy.p2p import P2P
 
         sumpy_extra_kwargs = {}
         if helmholtz_k:
