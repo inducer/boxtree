@@ -1178,7 +1178,7 @@ class TreeBuilder:
                     waitlist.extend(have_upper_level_split_box.events)
 
                     # writes: force_split_box, have_upper_level_split_box
-                    evt = level_restrict_kernel(  # pyright: ignore[reportUnboundVariable]
+                    evt = level_restrict_kernel(
                         upper_level,
                         root_extent,
                         box_has_children,
